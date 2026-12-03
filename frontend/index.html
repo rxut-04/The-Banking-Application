@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Core Banking — Architectural Terminal</title>
+  <meta name="description" content="Autonomous Core Banking System with architectural blueprint UI, live ledger, money operations, employee payroll, and real-time transaction reconciliation.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="assets/footer-logo.svg">
+</head>
+<body>
+
+  <!-- Floating Awwwards / Site of the Day Badge -->
+  <aside class="floating-ribbon" aria-label="Awards ribbon">
+    <div class="ribbon-badge">W.</div>
+    <div class="ribbon-text">Site of the Day</div>
+  </aside>
+
+  <div class="site-wrapper">
+
+    <!-- Architectural Corner Bracket Pluses -->
+    <div class="plus-corner tl"></div>
+    <div class="plus-corner tr"></div>
+    <div class="plus-corner bl"></div>
+    <div class="plus-corner br"></div>
+
+    <!-- ======================================================================
+         SITE HEADER / NAVIGATION
+         ====================================================================== -->
+    <header class="site-header">
+      <nav class="nav-container">
+        
+        <!-- Brand Monogram -->
+        <a href="#hero" class="brand-cell" aria-label="Apex Banking Core">
+          <div class="brand-icon">
+            <svg viewBox="0 0 34 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1.306 9.882L16.924.871l15.618 9.011v18.022L16.924 36.915 1.306 27.904V9.882z" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M1.306 9.882l15.618 9.011 15.618-9.011M16.924 18.893v18.022" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M9.115 14.388v9.011l7.809 4.506 7.809-4.506v-9.011l-7.809-4.506-7.809 4.506z" stroke="var(--color-brand)" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="brand-name">APEX BANKING <span class="brand-sub">// CORE</span></span>
+        </a>
+
+        <!-- Center Nav Links -->
+        <div class="nav-links">
+          <a href="#hero" class="nav-item active">Overview</a>
+          <a href="#workbench" class="nav-item">Operations</a>
+          <a href="#workbench" class="nav-item">Money Transfer</a>
+          <a href="#workbench" class="nav-item">Employees</a>
+          <a href="#footer" class="nav-item">Audit Ledger</a>
+        </div>
+
+        <!-- Right User Status & Action -->
+        <div class="nav-actions">
+          <div class="user-status-pill mono">
+            <span class="pulse-dot"></span>
+            <span id="activeUserPill">USER: Alexander Vance (#489201948)</span>
+          </div>
+          <a href="#workbench" class="nav-btn">
+            <span>Terminal</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3.333 8h9.334M8 3.333L12.667 8 8 12.667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+      </nav>
+    </header>
+
+    <!-- ======================================================================
+         HERO SECTION: CLEAN ARCHITECTURAL TERMINAL
+         ====================================================================== -->
+    <main>
+      <section class="hero-section" id="hero">
+        <div class="hero-grid">
+
+          <!-- Left Column: Pure Architectural Blueprint Viewport -->
+          <div class="cad-viewport-column">
+            
+            <!-- Minimal Coordinate & Status Header -->
+            <div class="cad-status-bar">
+              <div class="cad-indicator">
+                <span class="pulse-dot"></span>
+                <span class="mono uppercase" style="font-weight: 700; letter-spacing: 0.05em;">SYSTEM READY // NODE 01</span>
+              </div>
+              <div class="cad-coords">
+                <div>X: <span id="coordX">1131</span>PX</div>
+                <div>Y: <span id="coordY">642</span>PX</div>
+              </div>
+            </div>
+
+            <!-- Architectural Blueprint Artwork -->
+            <div class="cad-canvas-wrap" id="cadCanvasWrap">
+              <img src="assets/building-sketch.webp" alt="Architectural sketch of the banking infrastructure" class="cad-building-img">
+
+              <!-- Subtle Interactive Crosshair Tracking Lines -->
+              <div class="crosshair-h" id="crosshairH"></div>
+              <div class="crosshair-v" id="crosshairV"></div>
+              <div class="crosshair-center" id="crosshairCenter"></div>
+            </div>
+
+            <!-- Architectural Precision Ruler Bar -->
+            <div class="cad-ruler-bar" aria-hidden="true">
+              <div class="ruler-tick"></div><div class="ruler-tick"></div><div class="ruler-tick"></div><div class="ruler-tick"></div><div class="ruler-tick"></div>
+              <div class="ruler-tick"></div><div class="ruler-tick"></div><div class="ruler-tick"></div><div class="ruler-tick"></div><div class="ruler-tick"></div>
+              <div class="ruler-tick"></div><div class="ruler-tick"></div><div class="ruler-tick"></div><div class="ruler-tick"></div><div class="ruler-tick"></div>
+              <div class="ruler-tick"></div><div class="ruler-tick"></div><div class="ruler-tick"></div><div class="ruler-tick"></div><div class="ruler-tick"></div>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Editorial Typography & Actions -->
+          <div class="hero-content-column">
+            
+            <div class="hero-main-body">
+              <div class="hero-tag">
+                <svg width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="8" height="8" fill="var(--color-brand)"/>
+                </svg>
+                <span>CORE BANKING ENGINE</span>
+              </div>
+
+              <h1 class="hero-headline">An AI agent that works inside your banking system</h1>
+
+              <p class="hero-description">
+                Apex monitors your database, automates deposits and withdrawals, executes transfers, and computes employee bonuses. When approved, it updates your ledger automatically.
+              </p>
+
+              <div class="hero-cta-wrap">
+                <a href="#workbench" class="btn-blueprint">
+                  <span>Open Operations Terminal</span>
+                  <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M11.875 14.375L16.25 9.938 11.875 5.625M16.25 9.938H2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+                <a href="#workbench" class="btn-blueprint-secondary" onclick="document.querySelector('[data-target=\'viewAddEmp\']').click();">
+                  <span>+ Open Account</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Bottom Three Feature Badges -->
+            <div class="hero-features-bar">
+              
+              <div class="feature-pill">
+                <div class="feature-pill-icon">
+                  <svg width="18" height="18" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7.988 4.5v3.53L10.5 8M7.974 1.75l5.46 3.152.042 6.296-5.474 3.111-5.46-3.152-.042-6.296 5.474-3.111z" stroke="currentColor" stroke-width="1.25"/>
+                  </svg>
+                </div>
+                <div class="feature-pill-title">Instant settlement</div>
+              </div>
+
+              <div class="feature-pill">
+                <div class="feature-pill-icon">
+                  <svg width="18" height="18" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13.433 4.902L7.974 1.75 2.5 4.861l.042 6.296 5.46 3.152 5.474-3.111-.043-6.296z" stroke="currentColor" stroke-width="1.25"/>
+                    <path d="M13.433 4.902L7.988 8.03 5.5 6.5" stroke="currentColor" stroke-width="1.25"/>
+                  </svg>
+                </div>
+                <div class="feature-pill-title">Zero overdraft errors</div>
+              </div>
+
+              <div class="feature-pill">
+                <div class="feature-pill-icon">
+                  <svg width="18" height="18" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13.42 4.932L7.961 1.78 2.487 4.891l.043 6.296 5.46 3.152 5.473-3.111-.043-6.296z" stroke="currentColor" stroke-width="1.25"/>
+                    <circle cx="7.987" cy="8.03" r="2" stroke="currentColor" stroke-width="1.25"/>
+                  </svg>
+                </div>
+                <div class="feature-pill-title">Automated audit trail</div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           BANKING OPERATIONS WORKBENCH & INTERACTIVE FORMS
+           ====================================================================== -->
+      <section class="workbench-section" id="workbench">
+        
+        <!-- Header Bar -->
+        <div class="workbench-header">
+          <div class="workbench-title-group">
+            <span class="workbench-label">[TERMINAL // ONLINE]</span>
+            <span class="mono" style="font-size: 13px; font-weight: 700;">APEX CORE BANKING CONSOLE</span>
+          </div>
+          <div class="mono" style="font-size: 11px; color: var(--color-muted);">
+            DB SCHEMA: <code>employees(Emp_id, acc_no, emp_name, salary, age, balance)</code>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs for Banking Operations -->
+        <div class="ops-nav-tabs">
+          <button class="ops-tab-btn active" data-target="viewAuth">
+            <span class="tab-num">01</span> Authentication
+          </button>
+          <button class="ops-tab-btn" data-target="viewDeposit">
+            <span class="tab-num">02</span> Deposit Amount
+          </button>
+          <button class="ops-tab-btn" data-target="viewWithdraw">
+            <span class="tab-num">03</span> Withdraw Cash
+          </button>
+          <button class="ops-tab-btn" data-target="viewTransfer">
+            <span class="tab-num">04</span> Transfer Funds
+          </button>
+          <button class="ops-tab-btn" data-target="viewCheckBal">
+            <span class="tab-num">05</span> Check Balance
+          </button>
+          <button class="ops-tab-btn" data-target="viewAddEmp">
+            <span class="tab-num">06</span> Add Account / Employee
+          </button>
+          <button class="ops-tab-btn" data-target="viewBonus">
+            <span class="tab-num">07</span> Employee Bonus
+          </button>
+          <button class="ops-tab-btn" data-target="viewSearch">
+            <span class="tab-num">08</span> Search Directory
+          </button>
+          <button class="ops-tab-btn" data-target="viewLowBal">
+            <span class="tab-num">09</span> Low Balance Alerts
+          </button>
+        </div>
+
+        <!-- Workbench Body: Active Form on Left, Real-time Activity Ledger on Right -->
+        <div class="workbench-body">
+          
+          <!-- Left: Forms Container -->
+          <div class="ops-forms-panel">
+
+            <!-- 1. AUTHENTICATION / LOGIN FORM -->
+            <div class="ops-view active" id="viewAuth">
+              <div class="view-header">
+                <h3 class="view-title">Account Login & Session Switch</h3>
+                <p class="view-desc">Sign in with your Account Number or Employee ID to authenticate banking transactions.</p>
+              </div>
+
+              <!-- Quick Demo Switcher -->
+              <div style="margin-bottom: 20px;">
+                <label class="form-label">
+                  <span>Fast Demo Account Switch</span>
+                  <span class="form-label-hint">Pre-seeded from database</span>
+                </label>
+                <select id="quickUserSelect" class="blueprint-input" style="font-family: var(--font-mono); margin-top: 6px;">
+                  <!-- Dynamically populated -->
+                </select>
+              </div>
+
+              <form id="authForm">
+                <div class="blueprint-form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="loginAccInput">
+                      <span>Account Number / Emp ID</span>
+                      <span class="form-label-hint">*Required</span>
+                    </label>
+                    <input type="text" id="loginAccInput" class="blueprint-input" placeholder="e.g. 489201948 or 101" value="489201948" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="loginPinInput">
+                      <span>Security PIN / Password</span>
+                      <span class="form-label-hint">Default: 1234</span>
+                    </label>
+                    <input type="password" id="loginPinInput" class="blueprint-input" placeholder="••••" value="1234" required>
+                  </div>
+                </div>
+                <div class="form-btn-row">
+                  <button type="submit" class="btn-action-primary">Authenticate Session</button>
+                </div>
+              </form>
+              <div id="authFeedback" class="ops-feedback-alert"></div>
+            </div>
+
+            <!-- 2. DEPOSIT AMOUNT FORM -->
+            <div class="ops-view" id="viewDeposit">
+              <div class="view-header">
+                <h3 class="view-title">Deposit Amount</h3>
+                <p class="view-desc">Credit funds into an existing bank account. Updates database ledger in real-time.</p>
+              </div>
+              <form id="depositForm">
+                <div class="blueprint-form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="depositAccInput">
+                      <span>Target Account Number</span>
+                      <span class="form-label-hint">9-digit number</span>
+                    </label>
+                    <input type="number" id="depositAccInput" class="blueprint-input" placeholder="e.g. 489201948" value="489201948" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="depositAmountInput">
+                      <span>Deposit Amount ($ USD)</span>
+                      <span class="form-label-hint">Min: $1.00</span>
+                    </label>
+                    <input type="number" id="depositAmountInput" class="blueprint-input" placeholder="e.g. 5000" min="1" step="1" required>
+                  </div>
+                </div>
+                <div class="form-btn-row">
+                  <button type="submit" class="btn-action-primary">Execute Deposit</button>
+                  <button type="reset" class="btn-action-secondary">Clear</button>
+                </div>
+              </form>
+              <div id="depositFeedback" class="ops-feedback-alert"></div>
+            </div>
+
+            <!-- 3. WITHDRAW AMOUNT FORM -->
+            <div class="ops-view" id="viewWithdraw">
+              <div class="view-header">
+                <h3 class="view-title">Withdraw Funds</h3>
+                <p class="view-desc">Debit funds from account. Enforces overdraft prevention and low balance warning alerts.</p>
+              </div>
+              <form id="withdrawForm">
+                <div class="blueprint-form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="withdrawAccInput">
+                      <span>Source Account Number</span>
+                      <span class="form-label-hint">9-digit number</span>
+                    </label>
+                    <input type="number" id="withdrawAccInput" class="blueprint-input" placeholder="e.g. 489201948" value="489201948" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="withdrawAmountInput">
+                      <span>Withdrawal Amount ($ USD)</span>
+                      <span class="form-label-hint">Subject to balance</span>
+                    </label>
+                    <input type="number" id="withdrawAmountInput" class="blueprint-input" placeholder="e.g. 2500" min="1" step="1" required>
+                  </div>
+                </div>
+                <div class="form-btn-row">
+                  <button type="submit" class="btn-action-primary">Execute Withdrawal</button>
+                  <button type="reset" class="btn-action-secondary">Clear</button>
+                </div>
+              </form>
+              <div id="withdrawFeedback" class="ops-feedback-alert"></div>
+            </div>
+
+            <!-- 4. TRANSFER FUNDS FORM -->
+            <div class="ops-view" id="viewTransfer">
+              <div class="view-header">
+                <h3 class="view-title">Interbank Transfer</h3>
+                <p class="view-desc">Atomic peer-to-peer balance transfer between two accounts with real-time receipt generation.</p>
+              </div>
+              <form id="transferForm">
+                <div class="blueprint-form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="transferFromAccInput">
+                      <span>Sender Account Number</span>
+                      <span class="form-label-hint">Debited</span>
+                    </label>
+                    <input type="number" id="transferFromAccInput" class="blueprint-input" placeholder="e.g. 489201948" value="489201948" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="transferToAccInput">
+                      <span>Beneficiary Account Number</span>
+                      <span class="form-label-hint">Credited</span>
+                    </label>
+                    <input type="number" id="transferToAccInput" class="blueprint-input" placeholder="e.g. 673921045" value="673921045" required>
+                  </div>
+                  <div class="form-group full-width">
+                    <label class="form-label" for="transferAmountInput">
+                      <span>Transfer Amount ($ USD)</span>
+                      <span class="form-label-hint">Instant settlement</span>
+                    </label>
+                    <input type="number" id="transferAmountInput" class="blueprint-input" placeholder="e.g. 10000" min="1" step="1" required>
+                  </div>
+                </div>
+                <div class="form-btn-row">
+                  <button type="submit" class="btn-action-primary">Authorize & Transfer</button>
+                </div>
+              </form>
+              <div id="transferFeedback" class="ops-feedback-alert"></div>
+            </div>
+
+            <!-- 5. CHECK BALANCE & DETAILS -->
+            <div class="ops-view" id="viewCheckBal">
+              <div class="view-header">
+                <h3 class="view-title">Account Balance & Details</h3>
+                <p class="view-desc">Retrieve employee ID, account number, full name, salary, age, and live ledger balance.</p>
+              </div>
+              <form id="checkBalForm">
+                <div class="blueprint-form-grid">
+                  <div class="form-group full-width">
+                    <label class="form-label" for="checkBalInput">
+                      <span>Query Account</span>
+                      <span class="form-label-hint">Account No, Emp ID, or Name</span>
+                    </label>
+                    <input type="text" id="checkBalInput" class="blueprint-input" placeholder="e.g. 489201948, 101, or Vance" value="489201948" required>
+                  </div>
+                </div>
+                <div class="form-btn-row">
+                  <button type="submit" class="btn-action-primary">Query Account Ledger</button>
+                </div>
+              </form>
+              <div id="checkBalOutput" class="ops-feedback-alert"></div>
+            </div>
+
+            <!-- 6. ADD EMPLOYEE / OPEN ACCOUNT -->
+            <div class="ops-view" id="viewAddEmp">
+              <div class="view-header">
+                <h3 class="view-title">Add Account / Register Employee</h3>
+                <p class="view-desc">Registers a new employee into the banking database and generates an autonomous 9-digit account number.</p>
+              </div>
+              <form id="addEmpForm">
+                <div class="blueprint-form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="newEmpName">
+                      <span>Employee Full Name</span>
+                      <span class="form-label-hint">*Required</span>
+                    </label>
+                    <input type="text" id="newEmpName" class="blueprint-input" placeholder="e.g. Jordan Hayes" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="newEmpAge">
+                      <span>Employee Age</span>
+                      <span class="form-label-hint">Years</span>
+                    </label>
+                    <input type="number" id="newEmpAge" class="blueprint-input" placeholder="e.g. 31" min="18" max="99" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="newEmpSalary">
+                      <span>Monthly Salary ($ USD)</span>
+                      <span class="form-label-hint">Non-negative</span>
+                    </label>
+                    <input type="number" id="newEmpSalary" class="blueprint-input" placeholder="e.g. 75000" min="0" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="newEmpBal">
+                      <span>Initial Opening Deposit ($ USD)</span>
+                      <span class="form-label-hint">Starting balance</span>
+                    </label>
+                    <input type="number" id="newEmpBal" class="blueprint-input" placeholder="e.g. 10000" min="100" required>
+                  </div>
+                </div>
+                <div class="form-btn-row">
+                  <button type="submit" class="btn-action-primary">Register Account</button>
+                  <button type="reset" class="btn-action-secondary">Clear</button>
+                </div>
+              </form>
+              <div id="addEmpFeedback" class="ops-feedback-alert"></div>
+            </div>
+
+            <!-- 7. EMPLOYEE BONUS OPERATIONS -->
+            <div class="ops-view" id="viewBonus">
+              <div class="view-header">
+                <h3 class="view-title">Disburse Employee Bonus</h3>
+                <p class="view-desc">Calculate percentage performance bonus, increment salary, and disburse credit to employee account.</p>
+              </div>
+              <form id="bonusForm">
+                <div class="blueprint-form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="bonusIdInput">
+                      <span>Employee ID or Account No</span>
+                      <span class="form-label-hint">Target</span>
+                    </label>
+                    <input type="text" id="bonusIdInput" class="blueprint-input" placeholder="e.g. 101 or 489201948" value="101" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="bonusPctInput">
+                      <span>Bonus Percentage (%)</span>
+                      <span class="form-label-hint">e.g. 15 = 15% of salary</span>
+                    </label>
+                    <input type="number" id="bonusPctInput" class="blueprint-input" placeholder="e.g. 15" min="1" max="100" value="10" required>
+                  </div>
+                </div>
+                <div class="form-btn-row">
+                  <button type="submit" class="btn-action-primary">Calculate & Credit Bonus</button>
+                </div>
+              </form>
+              <div id="bonusFeedback" class="ops-feedback-alert"></div>
+            </div>
+
+            <!-- 8. SEARCH & DIRECTORY -->
+            <div class="ops-view" id="viewSearch">
+              <div class="view-header">
+                <h3 class="view-title">Employee & Account Registry</h3>
+                <p class="view-desc">Live audit directory of all registered accounts, balances, and salary schedules.</p>
+              </div>
+              <div style="margin-bottom: 16px;">
+                <input type="text" id="searchQueryInput" class="blueprint-input" placeholder="Filter by Name, ID, or Account Number...">
+              </div>
+              <div class="accounts-table-wrap">
+                <table class="accounts-table">
+                  <thead>
+                    <tr>
+                      <th>Emp ID</th>
+                      <th>Account No</th>
+                      <th>Name</th>
+                      <th>Age</th>
+                      <th>Salary</th>
+                      <th>Balance</th>
+                    </tr>
+                  </thead>
+                  <tbody id="searchResultsBody">
+                    <!-- Populated via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 9. LOW BALANCE NOTIFICATIONS -->
+            <div class="ops-view" id="viewLowBal">
+              <div class="view-header">
+                <h3 class="view-title">Low Balance Notifications</h3>
+                <p class="view-desc">Automated audit feedback alerting on accounts with balances below minimum required reserve ($5,000).</p>
+              </div>
+              <div id="lowBalList">
+                <!-- Populated via JS -->
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right: Live Transaction Activity Ledger -->
+          <div class="ops-ledger-panel">
+            <div class="ledger-header">
+              <div class="ledger-title">[AUDIT LEDGER]</div>
+              <div class="mono" style="font-size: 11px; color: var(--color-brand); font-weight: 700;">STREAM ACTIVE</div>
+            </div>
+            <div class="ledger-list" id="ledgerList">
+              <!-- Dynamically rendered transactions -->
+            </div>
+            <div style="margin-top: auto; padding-top: 16px; border-top: 1px dashed var(--color-border); font-family: var(--font-mono); font-size: 11px; color: var(--color-muted);">
+              ALL TRANSACTIONS LOGGED WITH HASH AUDIT TRAILS
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+    </main>
+
+    <!-- ======================================================================
+         FOOTER (1:1 RECREATION OF UPLOADED SCREENSHOT FOR BANKING APPLICATION)
+         ====================================================================== -->
+    <footer class="site-footer" id="footer">
+      
+      <!-- Top Row: Headline + Navigation Columns + 3D Isometric Logo -->
+      <div class="footer-top-grid">
+
+        <!-- Col 1: Bold Statement -->
+        <div class="footer-hero-headline-cell">
+          <h2 class="footer-hero-headline">
+            AN AUTONOMOUS BANKING ENGINE THAT WORKS INSIDE YOUR FINANCIAL SYSTEM
+          </h2>
+        </div>
+
+        <!-- Col 2: Company Navigation -->
+        <div class="footer-nav-col">
+          <div class="footer-col-header">Company</div>
+          <div class="footer-link-list">
+            <a href="#hero" class="footer-link highlight-orange">Home</a>
+            <a href="#workbench" class="footer-link">About us</a>
+            <a href="#footer" class="footer-link">Contact us</a>
+          </div>
+        </div>
+
+        <!-- Col 3: Money Operations -->
+        <div class="footer-nav-col">
+          <div class="footer-col-header">Product</div>
+          <div class="footer-link-list">
+            <a href="#workbench" class="footer-link" onclick="document.querySelector('[data-target=\'viewDeposit\']').click();">Deposit Amount</a>
+            <a href="#workbench" class="footer-link" onclick="document.querySelector('[data-target=\'viewWithdraw\']').click();">Withdraw Cash</a>
+            <a href="#workbench" class="footer-link" onclick="document.querySelector('[data-target=\'viewTransfer\']').click();">Interbank Transfer</a>
+          </div>
+        </div>
+
+        <!-- Col 4: Resources Navigation -->
+        <div class="footer-nav-col">
+          <div class="footer-col-header">Resources</div>
+          <div class="footer-link-list">
+            <a href="#workbench" class="footer-link" onclick="document.querySelector('[data-target=\'viewBonus\']').click();">Employee Bonus</a>
+            <a href="#workbench" class="footer-link" onclick="document.querySelector('[data-target=\'viewSearch\']').click();">Account Directory</a>
+            <a href="#workbench" class="footer-link" onclick="document.querySelector('[data-target=\'viewLowBal\']').click();">Compliance Alerts</a>
+          </div>
+        </div>
+
+        <!-- Col 5: 3D Wireframe Isometric Vault Monogram -->
+        <div class="footer-logo-block-cell">
+          <div class="footer-wireframe-cube" title="Apex Core Banking Monogram">
+            <svg class="footer-logo-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+              <path d="M20.371 2.986l4.402 2.572 4.648 2.625v15.649l-4.848 2.76-3.63-2.081-.375-.215v4.675l-4.733 2.739-4.53-2.622-4.403-2.611-4.642-2.642V8.187l4.849-2.819 3.587 2.101.376.22V3.065L15.837.289l4.534 2.697z" stroke="currentColor" stroke-width="1.4" fill="none"/>
+              <path d="M28.236 9.339l-3.133 1.814-.125.072v5.023l-5.22 3.021V14.24l-.375.216-3.018 1.748-.125.072v14.265l.375-.218 3.019-1.747.125-.072V23.36l5.22-2.97v5.039l.374-.213 3.132-1.783.127-.072V9.122l-.375.217z" stroke="currentColor" stroke-width="1.4" fill="none"/>
+              <path d="M6.971 6.38L3.835 8.202l-.373.217.373.216 3.465 2.006 4.406 2.543.004.003 4.003 2.316.126.072.125-.072 3.028-1.754.371-.215-.369-.217-3.358-1.974-4.328-2.572-4.078-2.388-.126-.073-.126.073z" stroke="currentColor" stroke-width="1.4" fill="none"/>
+              <path d="M15.431 16.276l-.125-.072-4.001-2.316-4.397-2.537-.007-.005-.007-.004-3.459-2.003-.376-.217v14.239l.127.072 4.111 2.341.005.003 4.407 2.61.003.001 3.343 1.935.375.218V16.276z" stroke="currentColor" stroke-width="1.4" fill="none"/>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Middle Row: Subscribe Form + Address + Inquiries + Social -->
+      <div class="footer-middle-grid">
+
+        <!-- Subscribe Box -->
+        <div class="footer-sub-cell">
+          <div>
+            <div class="footer-col-header">Subscribe</div>
+            <p class="footer-sub-text">
+              Want to see more cool banking websites like this?<br>
+              Sign up for occasional updates from Bearplus.
+            </p>
+          </div>
+
+          <div>
+            <form id="footerNewsletterForm" class="newsletter-form">
+              <input type="email" id="footerEmailInput" class="newsletter-input" placeholder="Enter your email" required autocomplete="email">
+              <button type="submit" class="newsletter-submit" aria-label="Subscribe to newsletter">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18.002 10L12.463 15.023l-1.176-1.296L14.432 10.875H2V9.125h12.432L11.287 6.273l1.176-1.297L18.002 10z" fill="currentColor"/>
+                </svg>
+              </button>
+            </form>
+            <div id="newsletterFeedback" class="mono" style="font-size: 11px; margin-top: 8px; display: none;"></div>
+          </div>
+        </div>
+
+        <!-- Address Box -->
+        <div class="footer-address-cell">
+          <div>
+            <div class="footer-col-header">Address</div>
+            <address class="address-text" style="font-style: normal;">
+              60 Martin Pl, Sydney,<br>
+              NSW 2000, Australia
+            </address>
+          </div>
+          <div>
+            <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="direction-link">Direction</a>
+          </div>
+        </div>
+
+        <!-- Inquiries Box -->
+        <div class="footer-inquiries-cell">
+          <div>
+            <div class="inquiry-group-label">New Business</div>
+            <a href="mailto:business@bear.plus" class="inquiry-email">business@bear.plus</a>
+          </div>
+          <div>
+            <div class="inquiry-group-label">General Inquiries</div>
+            <a href="mailto:hello@heronaiapp.com" class="inquiry-email">hello@heronaiapp.com</a>
+          </div>
+        </div>
+
+        <!-- Social Box -->
+        <div class="footer-social-cell">
+          <div class="footer-col-header">Social</div>
+          <div class="social-links-grid">
+            <a href="https://bear.plus" target="_blank" rel="noopener noreferrer" class="social-link">Website</a>
+            <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" class="social-link">Dribbble</a>
+            <a href="https://thefwa.com" target="_blank" rel="noopener noreferrer" class="social-link">FWA</a>
+            <a href="https://awwwards.com" target="_blank" rel="noopener noreferrer" class="social-link">Awwwards</a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link">Instagram</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link">LinkedIn</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Giant Architectural Blueprint "HERON AI" Display Section -->
+      <div class="footer-blueprint-canvas-section">
+        
+        <!-- Drafting Measurement Scale Bar -->
+        <div class="blueprint-ruler-scale" aria-hidden="true">
+          <div class="scale-tick"></div><div class="scale-tick"></div><div class="scale-tick"></div><div class="scale-tick"></div><div class="scale-tick"></div>
+          <div class="scale-tick"></div><div class="scale-tick"></div><div class="scale-tick"></div><div class="scale-tick"></div><div class="scale-tick"></div>
+          <div class="scale-tick"></div><div class="scale-tick"></div><div class="scale-tick"></div><div class="scale-tick"></div><div class="scale-tick"></div>
+          <div class="scale-tick"></div><div class="scale-tick"></div><div class="scale-tick"></div><div class="scale-tick"></div><div class="scale-tick"></div>
+          <div class="scale-tick"></div><div class="scale-tick"></div><div class="scale-tick"></div><div class="scale-tick"></div><div class="scale-tick"></div>
+        </div>
+
+        <div class="blueprint-stage">
+          
+          <!-- Blueprint Lettering with Interactive Ink Overlay -->
+          <div class="blueprint-display-container" id="blueprintContainer">
+            <img src="assets/heron-blueprint-letters.png" alt="HERON AI CAD wireframe lettering" class="blueprint-base-img">
+            <canvas id="blueprintInkCanvas" class="blueprint-ink-canvas"></canvas>
+          </div>
+
+          <!-- Interactive Brush Controls -->
+          <div class="blueprint-canvas-controls">
+            <div>
+              <span>INTERACTIVE BLUEPRINT — DRAG CURSOR OR TOUCH TO REVEAL INK LAYER</span>
+            </div>
+            <div class="canvas-btn-group">
+              <button id="resetInkBtn" class="canvas-mini-btn">Reset Ink</button>
+              <button id="clearInkBtn" class="canvas-mini-btn">Clear Canvas</button>
+              <button id="fillInkBtn" class="canvas-mini-btn">Solid Fill</button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar: Monospace Copyright Tag + Cookie Notice -->
+      <div class="footer-bottom-bar">
+        
+        <!-- Left: Monospace Copyright -->
+        <div class="copyright-cell">
+          <span class="mono">
+            &copy;2026 APEX BANKING SYSTEMS. ALL RIGHTS RESERVED. CONCEPT CRAFTED BY <a href="https://www.bear.plus/" target="_blank" rel="noopener noreferrer">BEARPLUS</a>
+          </span>
+        </div>
+
+        <!-- Right: Cookie Banner (Accept / Reject) -->
+        <div class="cookie-consent-cell" id="cookieBanner">
+          <div class="cookie-notice-text">
+            <span>This website uses cookies.</span>
+            <a href="#footer">LEARN MORE</a>
+          </div>
+          <div class="cookie-btn-group">
+            <button id="acceptCookiesBtn" class="btn-cookie-accept">Accept</button>
+            <button id="rejectCookiesBtn" class="btn-cookie-reject">Reject</button>
+          </div>
+        </div>
+
+      </div>
+
+    </footer>
+
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

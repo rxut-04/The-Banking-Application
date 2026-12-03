@@ -1,0 +1,12 @@
+# Build artifacts & compiled outputs
+target/
+*.class
+banking-api.jar
+
+# IDE & OS files
+.idea/
+*.iml
+.DS_Store
+
+# Node
+node_modules/

@@ -1,0 +1,12 @@
+{
+  "name": "heron-ai-clone",
+  "version": "1.0.0",
+  "description": "Architectural AI Agent Clone with CAD hero viewport and brutalist technical blueprint footer",
+  "scripts": {
+    "start": "npx serve frontend -p 3000",
+    "dev": "npx serve frontend -p 3000"
+  },
+  "keywords": ["heron-ai", "blueprint", "cad", "architecture", "frontend"],
+  "author": "",
+  "license": "MIT"
+}
